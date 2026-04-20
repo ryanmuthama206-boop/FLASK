@@ -2,9 +2,10 @@
 from flask import * 
 import pymysql
 import os
-
+from flask_cors import CORS
 # initialize the app 
 app = Flask(__name__)
+CORS(app) 
 
 app.config["UPLOAD_FOLDER"] = "static/images"
 
@@ -19,8 +20,8 @@ def signup():
     phone = request.form ["phone"]
 
     # establish connnection to database
-    connection = pymysql.connect(user="root" ,host="localhost" , password="" , 
-                                 database="kifarusokogarden")
+    connection = pymysql.connect(user="ryankifaru" ,host=" mysql-ryankifaru.alwaysdata.net" , password="modcom2026" , 
+                                 database="ryankifaru_sokogarden")
     # define your cursor 
     cursor= connection.cursor()
 
@@ -46,8 +47,8 @@ def signin () :
     password = request.form["password"]
 
     # connect to database
-    connection = pymysql.Connection(user="root" , host = "localhost" ,
-     password = "" , database = "kifarusokogarden")
+    connection = pymysql.Connection(user="ryankifaru" , host = " mysql-ryankifaru.alwaysdata.net" ,
+     password = "modcom2026" , database = "ryankifaru_sokogarden")
     #   define cursor
     cursor = connection . cursor (pymysql.cursors.DictCursor)
     #  define sql to select
@@ -87,8 +88,8 @@ def add_products() :
     product_photo.save(photopath)
 
     # connect to database
-    connection = pymysql.connect(user="root" , host = "localhost" , database = "kifarusokogarden"
-    , password = "") 
+    connection = pymysql.connect(user="ryankifaru" , host = " mysql-ryankifaru.alwaysdata.net" , database = "ryankifaru_sokogarden"
+    , password = "modcom2026") 
 
     # define cursor
     cursor = connection.cursor()
@@ -115,7 +116,7 @@ def add_products() :
 # define your functions
 def getproducts ():
     # connection to database
-    connection = pymysql.connect(host="localhost" , user="root" , password="" , database="kifarusokogarden")
+    connection = pymysql.connect(host=" mysql-ryankifaru.alwaysdata.net" , user="ryankifaru" , password="modcom2026" , database="")
     # define cursor 
     cursor = connection.cursor(pymysql.cursors.DictCursor)
     # define sql to select
@@ -169,7 +170,8 @@ def mpesa_payment():
             "Password": "{}".format(password),
             "Timestamp": "{}".format(timestamp),
             "TransactionType": "CustomerPayBillOnline",
-            "Amount": amount,  # use 1 when testing
+            "Amount": amount
+            ,  # use 1 when testing
             "PartyA": phone,  # change to your number
             "PartyB": "174379",
             "PhoneNumber": phone,
@@ -190,36 +192,3 @@ def mpesa_payment():
         print(response.text)
         return jsonify({"message": "Please Complete Payment in Your Phone and we will deliver in minutes"})
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# run the application 
-app.run(debug=True)
